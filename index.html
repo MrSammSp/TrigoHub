@@ -1,0 +1,302 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TrigoHub – Your Complete Trigonometry Companion</title>
+  <!-- Bootstrap for quick responsive layout -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <!-- MathJax for math rendering -->
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$','$'], ['\','\']] }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" defer></script>
+  <!-- jsPDF for PDF generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    :root{--brand:#0d6efd}
+    body{padding-top:70px;font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial}
+    header.navbar{backdrop-filter: blur(6px);}
+    section{padding:40px 0}
+    .page{display:none}
+    .page.active{display:block}
+    pre.step{background:#f8f9fa;padding:12px;border-radius:6px}
+    .formula-card{white-space:pre-wrap}
+    @media (max-width:576px){ header .navbar-brand{font-size:16px} }
+  </style>
+</head>
+<body>
+  <header class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#" onclick="showPage('home')">TrigoHub – Your Complete Trigonometry Companion</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navmenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('home')">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('calculators')">Calculators</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('formulas')">Formulas</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('methods')">Methods</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('graphs')">Graphs</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('resources')">Resources</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>  <main class="container"><!-- HOME -->
+<section id="home" class="page active">
+  <div class="row align-items-center">
+    <div class="col-lg-7">
+      <h1>TrigoHub</h1>
+      <p class="lead">A platform built entirely for trigonometric calculations, methods, formulas, and visual tools.</p>
+      <p>Welcome — use the navigation to open interactive calculators, view formula sheets, step-by-step solved examples, and dynamic graphs. This single-file demo is standalone and can be expanded.</p>
+      <div class="mt-3">
+        <button class="btn btn-primary me-2" onclick="showPage('calculators')">Open Calculators</button>
+        <button class="btn btn-outline-secondary" onclick="showPage('graphs')">Explore Graphs</button>
+      </div>
+    </div>
+    <div class="col-lg-5 d-none d-lg-block">
+      <img src="https://images.unsplash.com/photo-1581090700227-5f1b7b6a5c96?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=3d9c4bdc9b1d3cba8f3b60a6b8a8e6a1" alt="math" class="img-fluid rounded shadow-sm">
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATORS -->
+<section id="calculators" class="page">
+  <h2>Calculators</h2>
+  <p>Interactive tools for common trigonometric tasks. Results include step-by-step explanations.</p>
+
+  <div class="row gy-3">
+    <div class="col-md-6">
+      <div class="card p-3">
+        <h5>Basic Trig Functions</h5>
+        <div class="mb-2">
+          <label class="form-label">Angle</label>
+          <input id="basic-angle" class="form-control" value="30">
+        </div>
+        <div class="mb-2">
+          <select id="angle-unit" class="form-select">
+            <option value="deg">Degrees</option>
+            <option value="rad">Radians</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" onclick="calcBasicTrig()">Calculate</button>
+        <hr>
+        <div id="basic-output"></div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card p-3">
+        <h5>Inverse Trig Functions</h5>
+        <div class="mb-2">
+          <label class="form-label">Value (between -1 and 1 for arcsin/arccos)</label>
+          <input id="inv-value" class="form-control" value="0.5">
+        </div>
+        <button class="btn btn-primary" onclick="calcInverseTrig()">Calculate Inverses</button>
+        <hr>
+        <div id="inv-output"></div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card p-3">
+        <h5>Radian &lt;-&gt; Degree Converter</h5>
+        <div class="mb-2">
+          <label class="form-label">Enter angle</label>
+          <input id="conv-angle" class="form-control" value="1.0472">
+        </div>
+        <div class="mb-2">
+          <select id="conv-mode" class="form-select"><option value="rad2deg">Radians → Degrees</option><option value="deg2rad">Degrees → Radians</option></select>
+        </div>
+        <button class="btn btn-primary" onclick="convertAngle()">Convert</button>
+        <hr>
+        <div id="conv-output"></div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card p-3">
+        <h5>Triangle Solver</h5>
+        <p>Choose a solving mode, provide values, and get steps. (Modes: SSS, SAS, ASA/AAS)</p>
+        <div class="mb-2">
+          <select id="tri-mode" class="form-select" onchange="updateTriForm()">
+            <option value="SSS">SSS (3 sides)</option>
+            <option value="SAS">SAS (2 sides + included angle)</option>
+            <option value="ASA">ASA / AAS (2 angles + side)</option>
+          </select>
+        </div>
+        <div id="tri-inputs"></div>
+        <button class="btn btn-primary" onclick="solveTriangle()">Solve Triangle</button>
+        <hr>
+        <div id="tri-output"></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FORMULAS -->
+<section id="formulas" class="page">
+  <h2>Formulas & Values</h2>
+  <p>Major identities and common values.</p>
+  <div class="row gy-3">
+    <div class="col-md-6">
+      <div class="card p-3 formula-card">
+        <h5>Identities</h5>
+        <pre>$\text{Pythagorean identities: }\sin^2x+\cos^2x=1, \;1+\tan^2x=\sec^2x$</pre>
+        <pre>$\text{Angle sum/difference: }\sin(a\pm b)=\sin a\cos b\pm\cos a\sin b$</pre>
+        <pre>$\cos(a\pm b)=\cos a\cos b\mp\sin a\sin b$</pre>
+        <pre>$\tan(a\pm b)=\dfrac{\tan a\pm\tan b}{1\mp\tan a\tan b}$</pre>
+        <pre>$\text{Double angle: }\sin2x=2\sin x\cos x,\;\cos2x=\cos^2x-\sin^2x$</pre>
+        <pre>$\text{Half-angle: }\sin^2(x/2)=\frac{1-\cos x}{2}$</pre>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card p-3">
+        <h5>Common Values</h5>
+        <table class="table table-sm">
+          <thead><tr><th>Angle</th><th>sin</th><th>cos</th><th>tan</th></tr></thead>
+          <tbody>
+            <tr><td>0°</td><td>0</td><td>1</td><td>0</td></tr>
+            <tr><td>30°</td><td>1/2</td><td>√3/2</td><td>1/√3</td></tr>
+            <tr><td>45°</td><td>√2/2</td><td>√2/2</td><td>1</td></tr>
+            <tr><td>60°</td><td>√3/2</td><td>1/2</td><td>√3</td></tr>
+            <tr><td>90°</td><td>1</td><td>0</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METHODS & EXAMPLES -->
+<section id="methods" class="page">
+  <h2>Methods & Solved Examples</h2>
+  <div class="row gy-3">
+    <div class="col-md-12">
+      <div class="card p-3">
+        <h5>Example: Solve $\sin x = 1/2$ (0° ≤ x &lt; 360°)</h5>
+        <p>Step-by-step:</p>
+        <pre class="step">1) Recognize base angles where sin = 1/2 → 30°, 150°.
+
+2. Solutions in degrees: x = 30° + 360°k, x = 150° + 360°k
+
+
+3. On interval 0° ≤ x < 360°, x = 30°, 150°</pre>
+
+<h5 class="mt-3">Example: Use Law of Cosines (SAS)</h5>
+     <pre class="step">Given sides a=7, b=8 and included angle C=60°. Find side c.
+
+
+
+Law of Cosines: c^2 = a^2 + b^2 - 2ab cos C c^2 = 49 + 64 - 278cos60° = 113 - 112(0.5) = 113 - 56 = 57 c = sqrt(57) ≈ 7.55</pre>
+
+</div>
+    </div>
+  </div>
+</section>
+
+<!-- GRAPHS -->
+<section id="graphs" class="page">
+  <h2>Graphs & Visuals</h2>
+  <p>Interactive plots of trig functions. Adjust sliders to change angle.</p>
+  <div class="row gy-3">
+    <div class="col-md-8">
+      <canvas id="waveChart" height="200"></canvas>
+    </div>
+    <div class="col-md-4">
+      <div class="card p-3">
+        <label>Function</label>
+        <select id="graph-fn" class="form-select" onchange="updateGraph()">
+          <option value="sin">sin(x)</option>
+          <option value="cos">cos(x)</option>
+          <option value="tan">tan(x)</option>
+        </select>
+
+        <label class="mt-2">Amplitude</label>
+        <input id="amp" class="form-range" type="range" min="0" max="3" step="0.1" value="1" oninput="updateGraph()">
+        <label class="mt-2">Frequency</label>
+        <input id="freq" class="form-range" type="range" min="0.5" max="5" step="0.1" value="1" oninput="updateGraph()">
+        <label class="mt-2">Phase (deg)</label>
+        <input id="phase" class="form-range" type="range" min="0" max="360" step="1" value="0" oninput="updateGraph()">
+        <div class="mt-3"><button class="btn btn-outline-primary" onclick="downloadGraphPNG()">Download PNG</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESOURCES -->
+<section id="resources" class="page">
+  <h2>Resources</h2>
+  <div class="row gy-3">
+    <div class="col-md-6">
+      <div class="card p-3">
+        <h5>Formula Sheet (Download)</h5>
+        <p>Generate a printable PDF formula sheet.</p>
+        <button class="btn btn-primary" onclick="generatePDF()">Download Formula PDF</button>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card p-3">
+        <h5>Practice & References</h5>
+        <ul>
+          <li><a href="#" onclick="openExternal('https://en.wikipedia.org/wiki/Trigonometry')">Trigonometry — Wikipedia</a></li>
+          <li><a href="#" onclick="openExternal('https://www.khanacademy.org/math/trigonometry')">Khan Academy — Trigonometry</a></li>
+          <li><a href="#" onclick="openExternal('https://www.desmos.com/calculator')">Desmos Graphing Calculator</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+  </main>  <footer class="text-center py-3 mt-4">
+    <small>TrigoHub • Demo • Built for expansion</small>
+  </footer><script>
+// Simple page switching
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const el=document.getElementById(id);
+  if(el) el.classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// BASIC TRIG
+function toRadians(v,unit){
+  return unit==='deg'? v*Math.PI/180 : parseFloat(v);
+}
+function toDegrees(v){ return v*180/Math.PI }
+function nice(n,dec=6){ return Number.parseFloat(n).toPrecision(9).replace(/\.?0+$/,'') }
+function calcBasicTrig(){
+  const ang=document.getElementById('basic-angle').value.trim();
+  const unit=document.getElementById('angle-unit').value;
+  if(ang===''){return alert('Enter an angle')}
+  const x = toRadians(parseFloat(ang), unit);
+  const s=Math.sin(x), c=Math.cos(x), t=Math.tan(x);
+  const cot = 1/t; const sec=1/c; const csc=1/s;
+  const out=`<h6>Results (angle = ${ang} ${unit})</h6>
+    <pre class="step">sin = ${nice(s)}\ncos = ${nice(c)}\ntan = ${isFinite(t)?nice(t):'undefined'}\ncot = ${isFinite(cot)?nice(cot):'undefined'}\nsec = ${isFinite(sec)?nice(sec):'undefined'}\ncsc = ${isFinite(csc)?nice(csc):'undefined'}</pre>`;document.getElementById('basic-output').innerHTML = out; }
+
+// INVERSE function calcInverseTrig(){ const v = parseFloat(document.getElementById('inv-value').value); if(isNaN(v)){return alert('Enter a numeric value')} const asin = Math.asin(v), acos = Math.acos(v), atan = Math.atan(v); const out=<h6>Inverse results</h6><pre class="step">arcsin = ${isFinite(asin)?nice(toDegrees(asin),6)+"°" : 'undefined'}\narccos = ${isFinite(acos)?nice(toDegrees(acos),6)+"°": 'undefined'}\narctan = ${nice(toDegrees(atan),6)}°</pre>; document.getElementById('inv-output').innerHTML=out; }
+
+// CONVERT function convertAngle(){ const a = parseFloat(document.getElementById('conv-angle').value); const mode = document.getElementById('conv-mode').value; if(isNaN(a)) return alert('Enter numeric angle'); let out=''; if(mode==='rad2deg'){ out = ${a} rad = ${nice(toDegrees(a))}°; } else{ out = ${a}° = ${nice(a*Math.PI/180)} rad; } document.getElementById('conv-output').innerHTML = <pre class='step'>${out}</pre>; }
+
+// TRIANGLE FORM function updateTriForm(){ const mode=document.getElementById('tri-mode').value; const container=document.getElementById('tri-inputs'); if(mode==='SSS'){ container.innerHTML = <label>Side a</label><input id='a' class='form-control mb-1' value='7'> <label>Side b</label><input id='b' class='form-control mb-1' value='8'> <label>Side c</label><input id='c' class='form-control mb-1' value='5'>; } else if(mode==='SAS'){ container.innerHTML = <label>Side a</label><input id='a' class='form-control mb-1' value='7'> <label>Side b</label><input id='b' class='form-control mb-1' value='8'> <label>Included angle C (deg)</label><input id='C' class='form-control mb-1' value='60'>; } else { // ASA container.innerHTML = <label>Angle A (deg)</label><input id='A' class='form-control mb-1' value='50'> <label>Angle B (deg)</label><input id='B' class='form-control mb-1' value='60'> <label>Side c (between A and B)</label><input id='c' class='form-control mb-1' value='5'>; } } updateTriForm();
+
+function solveTriangle(){ const mode=document.getElementById('tri-mode').value; const out=document.getElementById('tri-output'); out.innerHTML=''; if(mode==='SSS'){ const a=parseFloat(document.getElementById('a').value), b=parseFloat(document.getElementById('b').value), c=parseFloat(document.getElementById('c').value); if([a,b,c].some(x=>isNaN(x) || x<=0)) return alert('Enter positive sides'); // use law of cosines to find angles const A = Math.acos((bb + cc - aa)/(2bc)); const B = Math.acos((aa + cc - bb)/(2ac)); const C = Math.PI - A - B; out.innerHTML = <h6>SSS solution</h6><pre class='step'>Sides: a=${a}, b=${b}, c=${c}\nAngles: A=${nice(toDegrees(A))}°, B=${nice(toDegrees(B))}°, C=${nice(toDegrees(C))}°\n(Computed via Law of Cosines)</pre>; } else if(mode==='SAS'){ const a=parseFloat(document.getElementById('a').value), b=parseFloat(document.getElementById('b').value), Cdeg=parseFloat(document.getElementById('C').value); if([a,b,Cdeg].some(x=>isNaN(x))) return alert('Enter values'); const C = CdegMath.PI/180; const c = Math.sqrt(aa + bb - 2abMath.cos(C)); // find angles A and B using law of sines const A = Math.asin(aMath.sin(C)/c); const B = Math.PI - A - C; out.innerHTML = <h6>SAS solution</h6><pre class='step'>Given a=${a}, b=${b}, C=${Cdeg}°\nComputed side c=${nice(c)}\nAngles: A=${nice(toDegrees(A))}°, B=${nice(toDegrees(B))}°</pre>; } else { const Adeg=parseFloat(document.getElementById('A').value), Bdeg=parseFloat(document.getElementById('B').value), c=parseFloat(document.getElementById('c').value); if([Adeg,Bdeg,c].some(x=>isNaN(x))) return alert('Enter values'); const Cdeg = 180 - Adeg - Bdeg; const C = CdegMath.PI/180; // use law of sines to get sides a and b const cRad = c; // side c given // by law of sines: a/sinA = c/sinC const A = AdegMath.PI/180; const B = BdegMath.PI/180; const a = c * Math.sin(A)/Math.sin(C); const b = c * Math.sin(B)/Math.sin(C); document.getElementById('tri-output').innerHTML = <h6>ASA / AAS solution</h6><pre class='step'>Angles: A=${Adeg}°, B=${Bdeg}°, C=${Cdeg}°\nSides: a=${nice(a)}, b=${nice(b)}, c=${c}\n(Used Law of Sines)</pre>; } }
+
+// GRAPHS let chart=null; function buildGraph(){ const ctx = document.getElementById('waveChart').getContext('2d'); const labels = Array.from({length:361},(,i)=>i); const data = labels.map(x=>Math.sin(x*Math.PI/180)); chart = new Chart(ctx,{ type:'line', data:{labels, datasets:[{label:'sin(x)', data, tension:0.25}]}, options:{scales:{x:{display:true,title:{display:true,text:'Degrees'}}, y:{display:true,title:{display:true,text:'Value'}}}} }); } function updateGraph(){ if(!chart) return; const fn=document.getElementById('graph-fn').value; const amp=parseFloat(document.getElementById('amp').value); const freq=parseFloat(document.getElementById('freq').value); const phase=parseFloat(document.getElementById('phase').value)*Math.PI/180; const labels = Array.from({length:361},(,i)=>i); const data = labels.map(d=>{ const x = dMath.PI/180; if(fn==='sin') return ampMath.sin(freqx + phase); if(fn==='cos') return ampMath.cos(freqx + phase); if(fn==='tan') return Math.tan(freqx + phase); }); chart.data.datasets[0].data = data; chart.data.datasets[0].label = fn + '(x)'; chart.update(); } function downloadGraphPNG(){ const a = document.createElement('a'); a.href = document.getElementById('waveChart').toDataURL('image/png'); a.download = 'trig-graph.png'; a.click(); }
+
+// PDF generation async function generatePDF(){ const { jsPDF } = window.jspdf; const doc = new jsPDF(); doc.setFontSize(14); doc.text('TrigoHub — Formula Sheet',14,20); const lines = [ 'Pythagorean: sin^2 x + cos^2 x = 1', 'Angle sum: sin(a+b)=sin a cos b + cos a sin b', 'Double angle: sin 2x = 2 sin x cos x', 'Half-angle: sin^2(x/2) = (1 - cos x)/2' ]; doc.setFontSize(11); doc.text(lines,14,34); doc.save('TrigoHub_Formula_Sheet.pdf'); }
+
+function openExternal(u){ window.open(u,'_blank') }
+
+// init window.addEventListener('load',()=>{ buildGraph(); updateGraph(); }); </script>
+
+<!-- Bootstrap JS --><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script></body>
+</html>
